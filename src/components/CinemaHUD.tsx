@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import type { LutMode } from '../data/portfolio'
 
 interface CinemaHUDProps {
@@ -15,6 +16,18 @@ const TIMELINE_STOPS = [
 ]
 
 export function CinemaHUD({ zDepth, lut, onLutChange, onJumpTo }: CinemaHUDProps) {
+  const [coords, setCoords] = useState({ x: 0, y: 0 })
+
+  useEffect(() => {
+    const onPointerMove = (e: PointerEvent) => {
+      setCoords({ x: Math.round(e.clientX), y: Math.round(e.clientY) })
+    }
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onPointerMove)
+  }, [])
+
+  const pad4 = (n: number) => String(Math.max(0, n)).padStart(4, '0')
+
   return (
     <>
       {/* Subtle film grain & corner viewfinder crop brackets */}
@@ -42,7 +55,7 @@ export function CinemaHUD({ zDepth, lut, onLutChange, onJumpTo }: CinemaHUDProps
           </span>
         </div>
 
-        {/* Quick Jump Links for Recruiters */}
+        {/* Quick Jump Links with Playhead Nudge + Drawing Underline */}
         <nav className="hidden md:flex items-center gap-6 pointer-events-auto font-mono-tech text-[11px] tracking-widest text-[var(--text-muted)]">
           {TIMELINE_STOPS.map((stop) => {
             const active = Math.abs(zDepth - stop.z) < 1.05
@@ -51,11 +64,14 @@ export function CinemaHUD({ zDepth, lut, onLutChange, onJumpTo }: CinemaHUDProps
                 key={stop.label}
                 type="button"
                 onClick={() => onJumpTo(stop.z)}
-                className={`cursor-pointer transition-colors ${
+                className={`group inline-flex items-center gap-1.5 link-underline cursor-pointer transition-colors ${
                   active ? 'text-[var(--accent)]' : 'hover:text-[var(--text-primary)]'
                 }`}
               >
-                {stop.label}
+                <span className="text-[9px] text-[var(--accent)] opacity-0 -translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0">
+                  ▶
+                </span>
+                <span>{stop.label}</span>
               </button>
             )
           })}
@@ -89,6 +105,14 @@ export function CinemaHUD({ zDepth, lut, onLutChange, onJumpTo }: CinemaHUDProps
           </div>
         </div>
       </header>
+
+      {/* Bottom-Left Live Pixel Coordinate Probe */}
+      <div className="pointer-events-none fixed bottom-5 left-6 sm:left-10 z-40 font-mono-tech text-[11px] text-[var(--text-muted)] flex items-center gap-2">
+        <span className="text-[var(--accent)]">PX</span>
+        <span>
+          X:{pad4(coords.x)} · Y:{pad4(coords.y)}
+        </span>
+      </div>
 
       {/* Right-Edge NLE Timeline Scrubber (Desktop) */}
       <aside className="hidden lg:flex fixed right-7 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-5 font-mono-tech text-[10px]">

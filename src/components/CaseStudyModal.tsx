@@ -54,7 +54,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono-tech text-xs px-4 py-2 border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-black transition-colors rounded"
+                className="shutter-btn font-mono-tech text-xs px-4 py-2 border border-[var(--accent)] text-[var(--accent)] transition-colors rounded"
               >
                 VIEW REPOSITORY ↗
               </a>

@@ -137,7 +137,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => handleJumpTo(2.2)}
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-black font-mono-tech text-xs tracking-wider transition-all active:translate-y-px cursor-pointer"
+                className="shutter-btn inline-flex items-center gap-2.5 px-5 py-2.5 border border-[var(--accent)] text-[var(--accent)] font-mono-tech text-xs tracking-wider transition-colors active:translate-y-px cursor-pointer"
               >
                 <PlayheadIcon className="w-3.5 h-3.5" />
                 VIEW EXPERIENCE
@@ -294,10 +294,17 @@ export function App() {
                       href={link.href}
                       target={link.href.startsWith('http') ? '_blank' : undefined}
                       rel="noreferrer"
-                      className="flex items-center justify-between px-4 py-2.5 border border-[var(--border-hairline)] hover:border-[var(--accent)] transition-colors rounded font-mono-tech text-xs"
+                      className="group flex items-center justify-between px-4 py-2.5 border border-[var(--border-hairline)] hover:border-[var(--accent)] transition-colors rounded font-mono-tech text-xs"
                     >
-                      <span className="text-[var(--text-muted)]">{link.label}</span>
-                      <span className="text-[var(--text-primary)]">{link.handle} ↗</span>
+                      <span className="text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors">
+                        {link.label}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
+                        <span>{link.handle}</span>
+                        <span className="transition-transform duration-150 group-hover:translate-x-1">
+                          ↗
+                        </span>
+                      </span>
                     </a>
                   ))}
                 </div>
