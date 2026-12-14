@@ -47,23 +47,26 @@ function getRackFocusStyle(itemZ: number, currentZ: number) {
 export function App() {
   const [lut, setLut] = useState<LutMode>('rec709')
   const [zDepth, setZDepth] = useState(0)
+  const [mobileStop, setMobileStop] = useState(0)
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
   const [activeLayerId, setActiveLayerId] = useState(VMUKTI_EXPERIENCE.stages[0].id)
   const snapTimerRef = useRef<number | null>(null)
+  const touchStartYRef = useRef<number | null>(null)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-lut', lut)
   }, [lut])
 
+  // Desktop: scroll-driven Z-depth + gentle 140ms magnetic snap
   useEffect(() => {
     const onScroll = () => {
+      if (window.innerWidth < 768) return
       const scrollable = document.documentElement.scrollHeight - window.innerHeight
       if (scrollable <= 0) return
       const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable))
       const currentZ = ratio * MAX_Z
       setZDepth(currentZ)
 
-      // Gentle magnetic snap after scroll settles
       if (snapTimerRef.current !== null) {
         window.clearTimeout(snapTimerRef.current)
       }
@@ -88,6 +91,59 @@ export function App() {
     }
   }, [])
 
+  // Mobile: smooth 3D dolly lerp toward active 1-swipe-1-slide stop
+  useEffect(() => {
+    if (window.innerWidth >= 768) return
+    const targetZ = Z_STOPS[mobileStop] ?? 0
+    let rafId = 0
+
+    const tick = () => {
+      let done = false
+      setZDepth((prev) => {
+        const diff = targetZ - prev
+        if (Math.abs(diff) < 0.01) {
+          done = true
+          return targetZ
+        }
+        return prev + diff * 0.14
+      })
+      if (!done) {
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [mobileStop])
+
+  // Mobile: Reels/TikTok-style 1 swipe = 1 slide
+  useEffect(() => {
+    const onTouchStart = (e: TouchEvent) => {
+      if (window.innerWidth >= 768 || selectedProject) return
+      touchStartYRef.current = e.touches[0]?.clientY ?? null
+    }
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (window.innerWidth >= 768 || selectedProject || touchStartYRef.current === null) return
+      const endY = e.changedTouches[0]?.clientY ?? touchStartYRef.current
+      const dy = touchStartYRef.current - endY
+      touchStartYRef.current = null
+
+      if (dy > 35) {
+        setMobileStop((s) => Math.min(Z_STOPS.length - 1, s + 1))
+      } else if (dy < -35) {
+        setMobileStop((s) => Math.max(0, s - 1))
+      }
+    }
+
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchend', onTouchEnd, { passive: true })
+    return () => {
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchend', onTouchEnd)
+    }
+  }, [selectedProject])
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null)
@@ -97,6 +153,11 @@ export function App() {
   }, [])
 
   const handleJumpTo = useCallback((targetZ: number) => {
+    if (window.innerWidth < 768) {
+      const idx = Z_STOPS.findIndex((z) => Math.abs(z - targetZ) < 0.5)
+      if (idx !== -1) setMobileStop(idx)
+      return
+    }
     const scrollable = document.documentElement.scrollHeight - window.innerHeight
     const targetY = (targetZ / MAX_Z) * scrollable
     window.scrollTo({ top: targetY, behavior: 'smooth' })
@@ -119,8 +180,8 @@ export function App() {
       {/* Cinema Viewfinder HUD */}
       <CinemaHUD zDepth={zDepth} lut={lut} onLutChange={setLut} onJumpTo={handleJumpTo} />
 
-      {/* ALL VIEWPORTS: Unified 4-Stop 3D Camera Dolly */}
-      <div style={{ height: '320vh' }}>
+      {/* ALL VIEWPORTS: Unified 4-Stop 3D Camera Dolly (1-swipe=1-slide on mobile, 320vh scroll on desktop) */}
+      <div className="h-[100dvh] overflow-hidden md:h-[320vh] md:overflow-visible">
         <div className="fixed inset-0 z-20 flex items-center justify-center overflow-hidden pointer-events-none">
           {/* STOP 0 (Z = 0.0m): Hero Title Frame */}
           <section

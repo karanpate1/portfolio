@@ -30,9 +30,11 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close project modal"
-            className="w-8 h-8 inline-flex items-center justify-center rounded border border-red-500/40 text-red-500 hover:bg-red-500 hover:text-white transition-colors cursor-pointer"
+            className="group relative w-10 h-10 inline-flex items-center justify-center rounded-full text-red-500 hover:text-red-300 transition-transform duration-150 hover:scale-110 cursor-pointer"
           >
-            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2}>
+            {/* Soft Gaussian-like red radial spotlight behind X */}
+            <span className="pointer-events-none absolute -inset-2 rounded-full bg-[radial-gradient(circle,rgba(239,68,68,0.34)_0%,rgba(239,68,68,0.12)_45%,transparent_72%)] blur-[2px] transition-opacity duration-200 group-hover:opacity-100 opacity-80" />
+            <svg viewBox="0 0 24 24" className="relative w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.2}>
               <path d="M18 6L6 18M6 6l12 12" />
             </svg>
           </button>
