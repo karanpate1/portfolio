@@ -338,8 +338,8 @@ export function App() {
         </div>
       </div>
 
-      {/* MOBILE: Experience First, Then Selected Reel */}
-      <main className="md:hidden relative z-20 px-5 pt-24 pb-16 space-y-12">
+      {/* MOBILE: Full Experience Pipeline + Compact 2-Col Project Grid */}
+      <main className="md:hidden relative z-20 px-5 pt-24 pb-16 space-y-10">
         <section>
           <div className="font-mono-tech text-[11px] tracking-[0.2em] text-[var(--accent)] mb-3">
             COMPUTER VISION · AGENTIC SYSTEMS
@@ -352,50 +352,99 @@ export function App() {
           </p>
         </section>
 
-        <section className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 rounded-md space-y-3">
-          <div className="font-mono-tech text-[11px] text-[var(--accent)]">
-            {VMUKTI_EXPERIENCE.company} · {VMUKTI_EXPERIENCE.period}
+        <section className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-5 rounded-md space-y-4">
+          <div className="space-y-1.5">
+            <div className="font-mono-tech text-[10px] text-[var(--accent)] tracking-widest">
+              00:02 // EXPERIENCE · {VMUKTI_EXPERIENCE.period}
+            </div>
+            <h2 className="text-xl font-semibold tracking-tight">{VMUKTI_EXPERIENCE.company}</h2>
+            <p className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+              {VMUKTI_EXPERIENCE.role}
+            </p>
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1">
+              {VMUKTI_EXPERIENCE.summary}
+            </p>
           </div>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            {VMUKTI_EXPERIENCE.summary}
-          </p>
+
+          <div className="space-y-2">
+            {VMUKTI_EXPERIENCE.stages.map((stage) => {
+              const isActive = stage.id === activeStage.id
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  onClick={() => setActiveLayerId(stage.id)}
+                  className={`w-full text-left p-3 border rounded transition-all cursor-pointer ${
+                    isActive
+                      ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                      : 'border-[var(--border-hairline)]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between font-mono-tech text-[10px]">
+                    <span className={isActive ? 'text-[var(--accent)]' : 'text-[var(--text-subtle)]'}>
+                      {stage.layer} · {stage.title}
+                    </span>
+                    <span className="text-[var(--text-muted)]">{stage.metric}</span>
+                  </div>
+                  {isActive && (
+                    <p className="mt-1.5 text-[11px] text-[var(--text-muted)] leading-relaxed">
+                      {stage.detail}
+                    </p>
+                  )}
+                </button>
+              )
+            })}
+          </div>
         </section>
 
-        <section className="space-y-4">
-          <div className="font-mono-tech text-[11px] text-[var(--text-subtle)] tracking-widest">
-            00:03 // SELECTED REEL
+        <section className="space-y-3">
+          <div className="flex items-center justify-between font-mono-tech text-[10px]">
+            <span className="text-[var(--accent)] tracking-widest">00:03 // SELECTED REEL</span>
+            <span className="text-[var(--text-subtle)]">TAP TO INSPECT</span>
           </div>
-          {PROJECTS.map((project) => (
-            <article
-              key={project.id}
-              onClick={() => setSelectedProject(project)}
-              className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-md overflow-hidden"
-            >
-              <div className="px-3.5 py-2 border-b border-[var(--border-hairline)] flex items-center justify-between font-mono-tech text-[11px]">
-                <span className="text-[var(--accent)]">{project.scene} // {project.title}</span>
-                <FocusBracketIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
-              </div>
-              <div className="aspect-[21/9] w-full bg-black/35">
-                <ProjectVisual kind={project.visual} />
-              </div>
-            </article>
-          ))}
+          <div className="grid grid-cols-2 gap-3">
+            {PROJECTS.map((project) => (
+              <article
+                key={project.id}
+                onClick={() => setSelectedProject(project)}
+                className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md rounded-md overflow-hidden cursor-pointer active:scale-[0.98] transition-transform"
+              >
+                <div className="px-2.5 py-1.5 border-b border-[var(--border-hairline)] flex items-center justify-between font-mono-tech text-[9px]">
+                  <span className="text-[var(--text-primary)] truncate">
+                    <span className="text-[var(--accent)] mr-1">{project.scene}</span>
+                    {project.title}
+                  </span>
+                </div>
+                <div className="aspect-[16/9] w-full bg-black/35">
+                  <ProjectVisual kind={project.visual} />
+                </div>
+                <div className="px-2.5 py-1.5 border-t border-[var(--border-hairline)] flex items-center justify-between font-mono-tech text-[8px] text-[var(--text-muted)]">
+                  <span className="truncate">{project.stack[0]}</span>
+                  <span className="text-[var(--accent)]">[ + ]</span>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
-        <section className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 rounded-md space-y-3">
+        <section className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-5 rounded-md space-y-4">
           <div className="font-mono-tech text-[11px] text-[var(--accent)]">
-            SCENE: COLLABORATION // OPEN
+            00:04 // COLLABORATION · OPEN
           </div>
-          {CONTACT_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="flex items-center justify-between px-3 py-2 border border-[var(--border-hairline)] rounded font-mono-tech text-xs"
-            >
-              <span className="text-[var(--text-muted)]">{link.label}</span>
-              <span>{link.handle} ↗</span>
-            </a>
-          ))}
+          <div className="space-y-2">
+            {CONTACT_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                className="flex items-center justify-between px-3 py-2 border border-[var(--border-hairline)] rounded font-mono-tech text-xs"
+              >
+                <span className="text-[var(--text-muted)]">{link.label}</span>
+                <span>{link.handle} ↗</span>
+              </a>
+            ))}
+          </div>
         </section>
       </main>
 
