@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef } from 'react'
+import { useEffect, useState, useCallback, useRef, type MouseEvent } from 'react'
 import {
   CONTACT_LINKS,
   PROJECTS,
@@ -106,6 +106,12 @@ export function App() {
   const activeStage =
     VMUKTI_EXPERIENCE.stages.find((s) => s.id === activeLayerId) ?? VMUKTI_EXPERIENCE.stages[0]
 
+  const handleSpotlightMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
+  }
+
   return (
     <div className="relative min-h-screen">
       {/* Three.js Fluted Glass + 3D Aperture Corridor */}
@@ -137,7 +143,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => handleJumpTo(2.2)}
-                className="shutter-btn inline-flex items-center gap-2.5 px-5 py-2.5 border border-[var(--accent)] text-[var(--accent)] font-mono-tech text-xs tracking-wider transition-colors active:translate-y-px cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-black font-mono-tech text-xs tracking-wider transition-colors active:translate-y-px cursor-pointer"
               >
                 <PlayheadIcon className="w-3.5 h-3.5" />
                 VIEW EXPERIENCE
@@ -153,7 +159,10 @@ export function App() {
             style={getRackFocusStyle(2.2, zDepth)}
             className="absolute w-full max-w-5xl px-8"
           >
-            <div className="grid md:grid-cols-12 gap-8 items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-8 rounded-md">
+            <div
+              onMouseMove={handleSpotlightMove}
+              className="spotlight-card grid md:grid-cols-12 gap-8 items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-8 rounded-md"
+            >
               <div className="md:col-span-5 space-y-4">
                 <div className="font-mono-tech text-[11px] text-[var(--accent)] tracking-widest">
                   00:02 // EXPERIENCE · {VMUKTI_EXPERIENCE.period}
@@ -218,8 +227,9 @@ export function App() {
               {PROJECTS.map((project) => (
                 <article
                   key={project.id}
+                  onMouseMove={handleSpotlightMove}
                   onClick={() => setSelectedProject(project)}
-                  className="group border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md rounded-md overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+                  className="spotlight-card group border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md rounded-md overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <div className="px-3.5 py-2 border-b border-[var(--border-hairline)] flex items-center justify-between font-mono-tech text-[10px]">
                     <span className="text-[var(--text-primary)] font-medium truncate">
@@ -249,7 +259,10 @@ export function App() {
             style={getRackFocusStyle(6.6, zDepth)}
             className="absolute w-full max-w-4xl px-8"
           >
-            <div className="grid md:grid-cols-12 gap-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-8 rounded-md">
+            <div
+              onMouseMove={handleSpotlightMove}
+              className="spotlight-card grid md:grid-cols-12 gap-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-8 rounded-md"
+            >
               <div className="md:col-span-5 space-y-5">
                 <div className="font-mono-tech text-[11px] text-[var(--text-subtle)] tracking-widest">
                   CORE_STACK
