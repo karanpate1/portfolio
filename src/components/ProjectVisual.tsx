@@ -43,7 +43,7 @@ export function ProjectVisual({ kind }: ProjectVisualProps) {
             y="50"
             width="92"
             height="62"
-            fill="rgba(255,90,31,0.12)"
+            fill="var(--accent-soft)"
             stroke="var(--accent)"
             strokeWidth="1.5"
           />
@@ -81,7 +81,7 @@ export function ProjectVisual({ kind }: ProjectVisualProps) {
                   y={y}
                   width="88"
                   height="64"
-                  fill={isAlert ? 'rgba(255,90,31,0.12)' : 'rgba(255,255,255,0.03)'}
+                  fill={isAlert ? 'var(--accent-soft)' : 'rgba(255,255,255,0.03)'}
                   stroke={isAlert ? 'var(--accent)' : 'currentColor'}
                   strokeOpacity={isAlert ? 1 : 0.2}
                   strokeWidth={isAlert ? 1.4 : 1}
@@ -119,7 +119,7 @@ export function ProjectVisual({ kind }: ProjectVisualProps) {
               y={y}
               width="108"
               height="28"
-              fill={idx === 1 ? 'rgba(255,90,31,0.14)' : 'rgba(255,255,255,0.03)'}
+              fill={idx === 1 ? 'var(--accent-soft)' : 'rgba(255,255,255,0.03)'}
               stroke={idx === 1 ? 'var(--accent)' : 'currentColor'}
               strokeOpacity={idx === 1 ? 1 : 0.2}
             />
@@ -141,7 +141,7 @@ export function ProjectVisual({ kind }: ProjectVisualProps) {
           CHROMA_DB
         </text>
         <line x1="279" y1="88" x2="316" y2="88" stroke="var(--accent)" strokeWidth="1.4" />
-        <rect x="316" y="54" width="82" height="68" fill="rgba(255,90,31,0.08)" stroke="var(--accent)" />
+        <rect x="316" y="54" width="82" height="68" fill="var(--accent-soft)" stroke="var(--accent)" />
         <text x="325" y="84" fill="var(--accent)" fontSize="8" fontFamily="JetBrains Mono, monospace">
           GROUNDED
         </text>
@@ -161,7 +161,7 @@ export function ProjectVisual({ kind }: ProjectVisualProps) {
           USER_QUERY
         </text>
         <line x1="136" y1="54" x2="176" y2="54" stroke="currentColor" strokeOpacity="0.4" />
-        <rect x="176" y="26" width="124" height="56" fill="rgba(255,90,31,0.12)" stroke="var(--accent)" />
+        <rect x="176" y="26" width="124" height="56" fill="var(--accent-soft)" stroke="var(--accent)" />
         <text x="186" y="49" fill="var(--accent)" fontSize="8" fontFamily="JetBrains Mono, monospace">
           fn: get_live_price()
         </text>
@@ -189,7 +189,7 @@ export function ProjectVisual({ kind }: ProjectVisualProps) {
               y="28"
               width="82"
               height="56"
-              fill={i === 2 ? 'rgba(255,90,31,0.12)' : 'rgba(255,255,255,0.04)'}
+              fill={i === 2 ? 'var(--accent-soft)' : 'rgba(255,255,255,0.04)'}
               stroke={i === 2 ? 'var(--accent)' : 'currentColor'}
               strokeOpacity={i === 2 ? 1 : 0.25}
             />
@@ -222,7 +222,7 @@ export function ProjectVisual({ kind }: ProjectVisualProps) {
       <ellipse cx="145" cy="90" rx="46" ry="60" fill="none" stroke="currentColor" strokeOpacity="0.3" />
       <polygon
         points="145,42 174,76 164,126 145,138 126,126 116,76"
-        fill="rgba(255,90,31,0.1)"
+        fill="var(--accent-soft)"
         stroke="var(--accent)"
         strokeWidth="1.2"
       />

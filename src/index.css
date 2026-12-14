@@ -37,6 +37,7 @@
   --border-hairline: rgba(255, 255, 255, 0.18);
   --accent: #ffffff;
   --accent-soft: rgba(255, 255, 255, 0.12);
+  filter: grayscale(100%);
 }
 
 html,
