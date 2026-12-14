@@ -229,10 +229,22 @@ export function App() {
                     <FocusBracketIcon className="w-3.5 h-3.5 shrink-0 text-[var(--accent)] opacity-70 group-hover:opacity-100" />
                   </div>
 
-                  <div className="aspect-[21/9] w-full bg-black/35 overflow-hidden">
-                    <div className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
+                  <div className="relative aspect-[21/9] w-full bg-black/35 overflow-hidden">
+                    {/* Optical Rack-Focus layer: softly muted at rest, razor-sharp on hover */}
+                    <div className="w-full h-full blur-[1px] saturate-75 brightness-90 scale-100 transition-all duration-200 ease-out group-hover:blur-0 group-hover:saturate-110 group-hover:brightness-100 group-hover:scale-[1.02]">
                       <ProjectVisual kind={project.visual} />
                     </div>
+
+                    {/* 4 Corner Reticle Lock Brackets */}
+                    <span className="pointer-events-none absolute top-3 left-3 w-2.5 h-2.5 border-t border-l border-[var(--accent)] opacity-0 transition-all duration-200 group-hover:top-2 group-hover:left-2 group-hover:opacity-100" />
+                    <span className="pointer-events-none absolute top-3 right-3 w-2.5 h-2.5 border-t border-r border-[var(--accent)] opacity-0 transition-all duration-200 group-hover:top-2 group-hover:right-2 group-hover:opacity-100" />
+                    <span className="pointer-events-none absolute bottom-3 left-3 w-2.5 h-2.5 border-b border-l border-[var(--accent)] opacity-0 transition-all duration-200 group-hover:bottom-2 group-hover:left-2 group-hover:opacity-100" />
+                    <span className="pointer-events-none absolute bottom-3 right-3 w-2.5 h-2.5 border-b border-r border-[var(--accent)] opacity-0 transition-all duration-200 group-hover:bottom-2 group-hover:right-2 group-hover:opacity-100" />
+
+                    {/* Focus Lock Indicator */}
+                    <span className="pointer-events-none absolute top-2.5 right-3.5 px-1.5 py-0.5 bg-[var(--accent)] text-black font-mono-tech text-[8px] font-semibold tracking-wider rounded-sm opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                      LOCKED
+                    </span>
                   </div>
 
                   <div className="px-3.5 py-2 border-t border-[var(--border-hairline)] flex items-center justify-between font-mono-tech text-[9px] text-[var(--text-muted)]">
