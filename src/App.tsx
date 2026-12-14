@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import {
   CONTACT_LINKS,
   PROJECTS,
@@ -14,6 +14,7 @@ import { CaseStudyModal } from './components/CaseStudyModal'
 import { FocusBracketIcon, PlayheadIcon, ReticleIcon, SlateIcon } from './components/Icons'
 
 const MAX_Z = 6.6
+const Z_STOPS = [0, 2.2, 4.4, 6.6]
 
 function getRackFocusStyle(itemZ: number, currentZ: number) {
   const delta = itemZ - currentZ
@@ -30,7 +31,7 @@ function getRackFocusStyle(itemZ: number, currentZ: number) {
   const dist = Math.abs(delta)
   const focus = Math.max(0, 1 - dist / 1.4)
   const scale = delta >= 0 ? 1 - delta * 0.1 : 1 + Math.abs(delta) * 0.18
-  const blur = Math.max(0, (dist - 0.25) * 4.2)
+  const blur = Math.max(0, (dist - 0.3) * 4.2)
   const opacity =
     delta >= 0 ? Math.max(0.06, 1 - delta * 0.34) : Math.max(0, 1 - Math.abs(delta) * 0.85)
 
@@ -48,6 +49,7 @@ export function App() {
   const [zDepth, setZDepth] = useState(0)
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
   const [activeLayerId, setActiveLayerId] = useState(VMUKTI_EXPERIENCE.stages[0].id)
+  const snapTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-lut', lut)
@@ -58,12 +60,33 @@ export function App() {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight
       if (scrollable <= 0) return
       const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable))
-      setZDepth(ratio * MAX_Z)
+      const currentZ = ratio * MAX_Z
+      setZDepth(currentZ)
+
+      // Gentle magnetic snap after scroll settles (desktop only)
+      if (window.innerWidth < 768) return
+      if (snapTimerRef.current !== null) {
+        window.clearTimeout(snapTimerRef.current)
+      }
+      snapTimerRef.current = window.setTimeout(() => {
+        const nearestZ = Z_STOPS.reduce((prev, curr) =>
+          Math.abs(curr - currentZ) < Math.abs(prev - currentZ) ? curr : prev,
+        )
+        if (Math.abs(nearestZ - currentZ) > 0.04) {
+          const targetY = (nearestZ / MAX_Z) * scrollable
+          window.scrollTo({ top: targetY, behavior: 'smooth' })
+        }
+      }, 140)
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
     onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (snapTimerRef.current !== null) {
+        window.clearTimeout(snapTimerRef.current)
+      }
+    }
   }, [])
 
   useEffect(() => {
