@@ -160,25 +160,25 @@ export function App() {
           >
             <div
               onMouseMove={handleSpotlightMove}
-              className="spotlight-card max-h-[78vh] overflow-y-auto grid md:grid-cols-12 gap-5 md:gap-8 items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-5 sm:p-8 rounded-md"
+              className="spotlight-card grid md:grid-cols-12 gap-3.5 md:gap-8 items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-4 sm:p-8 rounded-md"
             >
-              <div className="md:col-span-5 space-y-2.5 sm:space-y-4">
+              <div className="md:col-span-5 space-y-1.5 sm:space-y-4">
                 <div className="font-mono-tech text-[10px] sm:text-[11px] text-[var(--accent)] tracking-widest">
                   00:02 // EXPERIENCE · {VMUKTI_EXPERIENCE.period}
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+                <h2 className="text-xl sm:text-3xl font-semibold tracking-tight">
                   {VMUKTI_EXPERIENCE.company}
                 </h2>
-                <p className="font-mono-tech text-[11px] sm:text-xs text-[var(--text-muted)]">
+                <p className="font-mono-tech text-[10px] sm:text-xs text-[var(--text-muted)]">
                   {VMUKTI_EXPERIENCE.role}
                 </p>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[11px] sm:text-sm text-[var(--text-muted)] leading-snug sm:leading-relaxed">
                   {VMUKTI_EXPERIENCE.summary}
                 </p>
               </div>
 
               {/* Interactive Layered Pipeline */}
-              <div className="md:col-span-7 space-y-2">
+              <div className="md:col-span-7 space-y-1.5 sm:space-y-2">
                 {VMUKTI_EXPERIENCE.stages.map((stage) => {
                   const isActive = stage.id === activeStage.id
                   return (
@@ -186,20 +186,20 @@ export function App() {
                       key={stage.id}
                       type="button"
                       onClick={() => setActiveLayerId(stage.id)}
-                      className={`w-full text-left p-2.5 sm:p-3.5 border rounded transition-all cursor-pointer ${
+                      className={`w-full text-left p-2 sm:p-3.5 border rounded transition-all cursor-pointer ${
                         isActive
                           ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                           : 'border-[var(--border-hairline)] hover:border-[var(--text-subtle)]'
                       }`}
                     >
-                      <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] gap-2">
+                      <div className="flex items-center justify-between font-mono-tech text-[9.5px] sm:text-[11px] gap-2">
                         <span className={isActive ? 'text-[var(--accent)]' : 'text-[var(--text-subtle)]'}>
                           {stage.layer} · {stage.title}
                         </span>
                         <span className="text-[var(--text-muted)] shrink-0">{stage.metric}</span>
                       </div>
                       {isActive && (
-                        <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed">
+                        <p className="mt-1 sm:mt-2 text-[10px] sm:text-xs text-[var(--text-muted)] leading-snug sm:leading-relaxed">
                           {stage.detail}
                         </p>
                       )}
@@ -263,7 +263,7 @@ export function App() {
           >
             <div
               onMouseMove={handleSpotlightMove}
-              className="spotlight-card max-h-[78vh] overflow-y-auto grid md:grid-cols-12 gap-6 md:gap-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-5 sm:p-8 rounded-md"
+              className="spotlight-card grid md:grid-cols-12 gap-4 md:gap-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md p-4 sm:p-8 rounded-md"
             >
               <div className="md:col-span-5 space-y-3 sm:space-y-5">
                 <div className="font-mono-tech text-[10px] sm:text-[11px] text-[var(--text-subtle)] tracking-widest">
