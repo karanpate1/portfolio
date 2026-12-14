@@ -9,9 +9,9 @@ interface CinemaHUDProps {
 
 const TIMELINE_STOPS = [
   { tc: '00:01', label: 'FRAME', z: 0 },
-  { tc: '00:02', label: 'REEL', z: 1.6 },
-  { tc: '00:03', label: 'PIPELINE', z: 8.0 },
-  { tc: '00:04', label: 'SLATE', z: 10.0 },
+  { tc: '00:02', label: 'EXP', z: 2.2 },
+  { tc: '00:03', label: 'REEL', z: 4.4 },
+  { tc: '00:04', label: 'SLATE', z: 6.6 },
 ]
 
 export function CinemaHUD({ zDepth, lut, onLutChange, onJumpTo }: CinemaHUDProps) {
@@ -45,10 +45,7 @@ export function CinemaHUD({ zDepth, lut, onLutChange, onJumpTo }: CinemaHUDProps
         {/* Quick Jump Links for Recruiters */}
         <nav className="hidden md:flex items-center gap-6 pointer-events-auto font-mono-tech text-[11px] tracking-widest text-[var(--text-muted)]">
           {TIMELINE_STOPS.map((stop) => {
-            const active =
-              stop.z === 1.6
-                ? zDepth >= 1.0 && zDepth <= 7.1
-                : Math.abs(zDepth - stop.z) < 0.9
+            const active = Math.abs(zDepth - stop.z) < 1.05
             return (
               <button
                 key={stop.label}
@@ -91,10 +88,7 @@ export function CinemaHUD({ zDepth, lut, onLutChange, onJumpTo }: CinemaHUDProps
       {/* Right-Edge NLE Timeline Scrubber (Desktop) */}
       <aside className="hidden lg:flex fixed right-7 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-5 font-mono-tech text-[10px]">
         {TIMELINE_STOPS.map((stop) => {
-          const active =
-            stop.z === 1.6
-              ? zDepth >= 1.0 && zDepth <= 7.1
-              : Math.abs(zDepth - stop.z) < 0.9
+          const active = Math.abs(zDepth - stop.z) < 1.05
           return (
             <button
               key={stop.tc}
