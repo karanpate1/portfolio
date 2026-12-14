@@ -61,13 +61,18 @@ export function CinemaHUD({ zDepth, lut, onLutChange, onJumpTo }: CinemaHUDProps
           })}
         </nav>
 
-        {/* LUT Switcher + Focal Readout */}
+        {/* Color Space Switcher (BGR / GRAYSCALE) + Focal Readout */}
         <div className="flex items-center gap-3 pointer-events-auto">
           <span className="hidden lg:inline font-mono-tech text-[11px] text-[var(--text-muted)]">
             f/1.4 · Z:{zDepth.toFixed(1)}m
           </span>
           <div className="flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] backdrop-blur-md rounded-full p-0.5 font-mono-tech text-[10px]">
-            {(['rec709', 'raw', 'noir'] as LutMode[]).map((mode) => (
+            {(
+              [
+                { mode: 'rec709', label: 'BGR' },
+                { mode: 'noir', label: 'GRAYSCALE' },
+              ] as { mode: LutMode; label: string }[]
+            ).map(({ mode, label }) => (
               <button
                 key={mode}
                 type="button"
@@ -78,7 +83,7 @@ export function CinemaHUD({ zDepth, lut, onLutChange, onJumpTo }: CinemaHUDProps
                     : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {mode === 'rec709' ? 'REC.709' : mode.toUpperCase()}
+                {label}
               </button>
             ))}
           </div>
